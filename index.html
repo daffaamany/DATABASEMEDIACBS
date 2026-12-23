@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBS × Klinik Hub | Made By CBS MEDIA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#790000',
+                            deep: '#4a0000',
+                            glow: '#a81010',
+                        },
+                        gold: {
+                            DEFAULT: '#E5B906',
+                            luminous: '#FFD700',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.055);
+            --glass-bg-hover: rgba(255, 255, 255, 0.085);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-highlight: rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0d0507 0%, #1a070b 52%, #0d0507 100%);
+            color: #F4EFEF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Subtle Micro-Grid Blueprint Texture */
+        .bg-micro-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.75) 20%, transparent 80%);
+        }
+
+        /* Floating 3D Luminous Orbs */
+        .orb-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.55;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+        .orb-maroon {
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, #9e0b0b 0%, #4d0000 70%, transparent 100%);
+            top: -120px;
+            left: -100px;
+            animation-duration: 20s;
+        }
+        .orb-gold {
+            width: 390px;
+            height: 390px;
+            background: radial-gradient(circle, #FFD700 0%, #b88a00 60%, transparent 100%);
+            top: 22%;
+            right: -120px;
+            opacity: 0.30;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+        .orb-amber {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, #790000 0%, #E5B906 85%, transparent 100%);
+            bottom: -140px;
+            left: 28%;
+            opacity: 0.25;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+        @keyframes floatOrb {
+            0%   { transform: translate(0, 0) scale(1); }
+            50%  { transform: translate(45px, 30px) scale(1.08); }
+            100% { transform: translate(-30px, 55px) scale(0.96); }
+        }
+
+        /* 3D Frosted Glass Panel */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            border-radius: 1.25rem;
+        }
+
+        .glass-panel-gold {
+            background: linear-gradient(145deg, rgba(229,185,6,0.13) 0%, rgba(121,0,0,0.18) 100%);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 230, 128, 0.45),
+                0 0 30px rgba(229, 185, 6, 0.10);
+            border-radius: 1.25rem;
+        }
+
+        /* Interactive 3D Tilt Cards */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+            will-change: transform;
+        }
+        .tilt-card:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow:
+                0 28px 55px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 0 25px rgba(121, 0, 0, 0.35);
+        }
+        .tilt-inner {
+            transform: translateZ(20px);
+        }
+
+        /* Glass Pill Buttons */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 18px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .glass-btn-primary {
+            background: linear-gradient(135deg, #990000 0%, #610000 100%);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            box-shadow:
+                0 10px 25px rgba(121, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 225, 130, 0.45);
+            transition: all 0.2s ease;
+        }
+        .glass-btn-primary:hover {
+            background: linear-gradient(135deg, #b30000 0%, #750000 100%);
+            box-shadow:
+                0 12px 30px rgba(160, 0, 0, 0.65),
+                0 0 18px rgba(255, 215, 0, 0.28),
+                inset 0 1px 0 rgba(255, 235, 150, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Glass Inputs */
+        .glass-input {
+            background: rgba(15, 8, 10, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+            transition: all 0.2s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 0 3px rgba(229, 185, 6, 0.15), inset 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        .glass-input option {
+            background: #1c0b0e;
+            color: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        .table-scroll::-webkit-scrollbar { height: 8px; }
+        .table-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 999px; }
+        .table-scroll::-webkit-scrollbar-thumb { background: rgba(229,185,6,0.35); border-radius: 999px; }
+        .table-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.6); }
+
+        /* 3D Glass Logo Bevel */
+        .logo-bevel {
+            background: linear-gradient(145deg, rgba(168,16,16,0.9), rgba(74,0,0,0.95));
+            border: 1px solid rgba(255,215,0,0.5);
+            box-shadow:
+                0 12px 24px rgba(0,0,0,0.5),
+                inset 0 2px 3px rgba(255,255,255,0.35),
+                inset 0 -3px 6px rgba(0,0,0,0.5),
+                0 0 20px rgba(229,185,6,0.22);
+        }
+    </style>
+</head>
+<body class="relative selection:bg-gold selection:text-maroon-deep">
+
+    <!-- Ambient Background Layers -->
+    <div class="orb-container">
+        <div class="orb orb-maroon"></div>
+        <div class="orb orb-gold"></div>
+        <div class="orb orb-amber"></div>
+    </div>
+    <div class="bg-micro-grid"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div id="toast-inner" class="glass-panel flex items-center gap-3 px-4 py-3 text-sm font-medium text-white border-white/25">
+            <span id="toast-icon"></span>
+            <span id="toast-message">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Content Wrapper -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Glass Header -->
+        <header class="glass-panel p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-4">
+                    <div class="logo-bevel w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 p-2.5">
+                        <svg class="w-8 h-8 text-gold-luminous drop-shadow-[0_0_8px_rgba(255,215,0,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                                CBS <span class="text-gold-luminous">×</span> Klinik Hub
+                            </h1>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-gold/15 text-gold-luminous border border-gold/30">
+                                Made By CBS MEDIA
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#E8E0DF]/75 font-medium mt-0.5">
+                            Dashboard Tracking Konten, Insight &amp; Engagement Rate - Citra Bangsa School &amp; Klinik Citra Bangsa
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sleek Pill Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <input type="file" id="csv-import-input" accept=".csv" class="hidden" onchange="handleImportCSV(event)">
+                    <button onclick="document.getElementById('csv-import-input').click()" class="glass-btn rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-gold-luminous" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                        </svg>
+                        Import CSV
+                    </button>
+                    <button onclick="exportCSV()" class="glass-btn rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button onclick="openModal()" class="glass-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-gold-luminous" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        + Tambah Postingan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar: Glass Pill Segmented Control -->
+            <div class="mt-5 pt-5 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                <!-- Brand Segmented Pills -->
+                <div class="inline-flex p-1.5 rounded-full bg-black/30 border border-white/10 backdrop-blur-md w-full lg:w-auto overflow-x-auto">
+                    <button onclick="setBrandFilter('ALL')" data-brand="ALL" class="brand-tab flex-1 lg:flex-none whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-maroon to-maroon-glow text-white shadow-[0_0_15px_rgba(121,0,0,0.6)] border border-gold/40">
+                        Semua Brand
+                    </button>
+                    <button onclick="setBrandFilter('Citra Bangsa School')" data-brand="Citra Bangsa School" class="brand-tab flex-1 lg:flex-none whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#E8E0DF]/75 hover:text-white border border-transparent">
+                        Citra Bangsa School
+                    </button>
+                    <button onclick="setBrandFilter('Klinik Citra Bangsa')" data-brand="Klinik Citra Bangsa" class="brand-tab flex-1 lg:flex-none whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#E8E0DF]/75 hover:text-white border border-transparent">
+                        Klinik Citra Bangsa
+                    </button>
+                </div>
+
+                <!-- Format & Search -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <select id="year-filter" onchange="setYearFilter(this.value)" class="glass-input rounded-full px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+                        <option value="ALL">Semua Tahun</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                    <select id="format-filter" onchange="setFormatFilter(this.value)" class="glass-input rounded-full px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+                        <option value="ALL">Semua Format</option>
+                        <option value="Reels">Reels</option>
+                        <option value="Carousel">Carousel</option>
+                        <option value="Single Post">Single Post</option>
+                        <option value="Story">Story</option>
+                    </select>
+                    <div class="relative flex-1 sm:w-56">
+                        <svg class="w-4 h-4 text-gold/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="search-input" oninput="renderDashboard()" placeholder="Cari topik, hook, pilar..." class="glass-input w-full rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm placeholder:text-white/40">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3D Glass KPI Cards (4 Cards with Interactive Mouse Tilt) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Card 1: Total Postingan -->
+            <div class="glass-panel tilt-card p-5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+                <div class="tilt-inner">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#E8E0DF]/75">Total Postingan</span>
+                        <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </span>
+                    </div>
+                    <div id="kpi-posts" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">0</div>
+                    <div class="mt-3 flex items-center gap-2">
+                        <span id="kpi-interactions-sub" class="text-[11px] text-[#E8E0DF]/70">0 total interaksi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Total Reach -->
+            <div class="glass-panel tilt-card p-5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-maroon-glow/70 to-transparent"></div>
+                <div class="tilt-inner">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#E8E0DF]/75">Total Reach</span>
+                        <span class="w-9 h-9 rounded-xl bg-maroon/40 border border-red-400/30 flex items-center justify-center text-red-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </span>
+                    </div>
+                    <div id="kpi-reach" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">0</div>
+                    <div class="mt-3 flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-maroon/50 text-red-200 border border-red-400/30">Akun</span>
+                        <span class="text-[11px] text-[#E8E0DF]/65">Jangkauan unik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Rata-rata ER by Reach -->
+            <div class="glass-panel-gold tilt-card p-5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-luminous/80 to-transparent"></div>
+                <div class="tilt-inner">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-luminous">Rata-rata ER by Reach</span>
+                        <span class="w-9 h-9 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-luminous shadow-[0_0_12px_rgba(255,215,0,0.3)]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </span>
+                    </div>
+                    <div id="kpi-er-reach" class="text-3xl sm:text-4xl font-extrabold text-gold-luminous tabular-nums tracking-tight drop-shadow-[0_0_12px_rgba(255,215,0,0.25)]">0.00%</div>
+                    <div class="mt-3 flex items-center gap-2">
+                        <span id="kpi-er-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">Sehat</span>
+                        <span class="text-[11px] text-[#E8E0DF]/75">Target &gt;= 5.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Rata-rata ER by Followers -->
+            <div class="glass-panel tilt-card p-5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"></div>
+                <div class="tilt-inner">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#E8E0DF]/75">Rata-rata ER by Followers</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </span>
+                    </div>
+                    <div id="kpi-er-followers" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">0.00%</div>
+                    <div class="mt-3 flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Ratio</span>
+                        <span class="text-[11px] text-[#E8E0DF]/65">Followers saat post</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Bar Chart: ER by Reach per Format -->
+            <div class="lg:col-span-5 glass-panel p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-white">ER by Reach per Format</h2>
+                        <p class="text-xs text-[#E8E0DF]/60">Reels vs Carousel vs Single Post vs Story</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gold/15 text-gold-luminous border border-gold/30">Avg %</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="formatChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Line/Area Chart: Tren Reach & ER -->
+            <div class="lg:col-span-7 glass-panel p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-white">Tren Reach &amp; ER dari Waktu ke Waktu</h2>
+                        <p class="text-xs text-[#E8E0DF]/60">Perbandingan jangkauan dan efektivitas tiap postingan</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-maroon/40 text-[#E8E0DF] border border-white/20">Timeline</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glassmorphic Data Table -->
+        <section class="glass-panel overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-white">Database Tracking &amp; Insight Postingan</h2>
+                    <p class="text-xs text-[#E8E0DF]/60">Tersimpan otomatis di browser (localStorage) — siap Export CSV ke GitHub</p>
+                </div>
+                <button onclick="resetSampleData()" class="self-start sm:self-auto text-xs font-semibold text-gold/80 hover:text-gold-luminous underline underline-offset-4 transition">
+                    Reset Data Contoh
+                </button>
+            </div>
+
+            <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[1100px]">
+                    <thead>
+                        <tr class="bg-black/25 border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-[#E8E0DF]/70">
+                            <th class="py-3.5 px-4 cursor-pointer hover:text-gold-luminous transition" onclick="toggleSort('date')">Tanggal <span id="sort-date">↓</span></th>
+                            <th class="py-3.5 px-4">Brand</th>
+                            <th class="py-3.5 px-4">Format</th>
+                            <th class="py-3.5 px-4">Pilar</th>
+                            <th class="py-3.5 px-4 w-64">Topik / Hook</th>
+                            <th class="py-3.5 px-3 text-right cursor-pointer hover:text-gold-luminous transition" onclick="toggleSort('reach')">Reach <span id="sort-reach"></span></th>
+                            <th class="py-3.5 px-3 text-right">Likes</th>
+                            <th class="py-3.5 px-3 text-right">Komentar</th>
+                            <th class="py-3.5 px-3 text-right">Shares</th>
+                            <th class="py-3.5 px-3 text-right">Saves</th>
+                            <th class="py-3.5 px-3 text-right">Followers</th>
+                            <th class="py-3.5 px-3 text-right cursor-pointer hover:text-gold-luminous transition" onclick="toggleSort('er_reach')">ER by Reach <span id="sort-er_reach"></span></th>
+                            <th class="py-3.5 px-3 text-right">ER by Followers</th>
+                            <th class="py-3.5 px-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posts-tbody" class="divide-y divide-white/[0.07] text-sm">
+                        <!-- Rendered via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-16 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center mx-auto mb-3 text-gold/70">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <p class="text-sm font-semibold text-white">Tidak ada data postingan ditemukan.</p>
+                <p class="text-xs text-[#E8E0DF]/60 mt-1">Ubah filter brand/format atau klik "+ Tambah Postingan".</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-[#E8E0DF]/50 py-2">
+            &copy; 2026 <span class="text-gold/90 font-semibold">Citra Bangsa School</span> &amp; <span class="text-white/80 font-semibold">Klinik Citra Bangsa</span> — Social Media Hub • GitHub Pages Ready
+        </footer>
+    </div>
+
+    <!-- Glass Sheet Overlay Modal: Add Post -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-md p-4">
+        <div class="glass-panel max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-white/25 shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
+            <div class="sticky top-0 bg-[#1a0609]/90 backdrop-blur-xl px-6 py-4 border-b border-white/10 flex items-center justify-between z-10">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">Tambah Postingan &amp; Insight</h3>
+                    <p class="text-xs text-gold/85">Live kalkulasi otomatis ER by Reach &amp; ER by Followers</p>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="post-form" onsubmit="handleAddPost(event)" class="p-6 space-y-5">
+                <!-- Live ER Glass Preview -->
+                <div class="glass-panel-gold p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gold-luminous">Live ER Preview</span>
+                        <p class="text-xs text-[#E8E0DF]/80 mt-0.5">Total Interaksi: <strong id="preview-interactions" class="text-white tabular-nums">0</strong></p>
+                    </div>
+                    <div class="flex items-center gap-5">
+                        <div class="text-right">
+                            <span class="block text-[10px] font-semibold text-[#E8E0DF]/70 uppercase">ER by Reach</span>
+                            <span id="preview-er-reach" class="text-xl font-extrabold text-gold-luminous tabular-nums">0.00%</span>
+                        </div>
+                        <div class="h-8 w-px bg-white/20"></div>
+                        <div class="text-right">
+                            <span class="block text-[10px] font-semibold text-[#E8E0DF]/70 uppercase">ER by Followers</span>
+                            <span id="preview-er-followers" class="text-xl font-extrabold text-white tabular-nums">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meta Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Tanggal Tayang *</label>
+                        <input type="date" id="in-date" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Brand *</label>
+                        <select id="in-brand" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <option value="Citra Bangsa School">Citra Bangsa School</option>
+                            <option value="Klinik Citra Bangsa">Klinik Citra Bangsa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Platform *</label>
+                        <select id="in-platform" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <option value="Instagram">Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Format *</label>
+                        <select id="in-format" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <option value="Reels">Reels</option>
+                            <option value="Carousel">Carousel</option>
+                            <option value="Single Post">Single Post</option>
+                            <option value="Story">Story</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Pillar / Kategori *</label>
+                        <input type="text" id="in-pillar" required placeholder="SPMB / Health Edu" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Hook / Judul Konten *</label>
+                    <input type="text" id="in-hook" required placeholder="Contoh: Jadwal Dokter Klinik Citra Bangsa Terbaru" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Reach *</label>
+                        <input type="number" id="in-reach" min="0" required oninput="updateLivePreview()" placeholder="0" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Impressions</label>
+                        <input type="number" id="in-impressions" min="0" placeholder="0" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Followers at Post *</label>
+                        <input type="number" id="in-followers" min="0" required oninput="updateLivePreview()" placeholder="0" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Likes</label>
+                        <input type="number" id="in-likes" min="0" value="0" oninput="updateLivePreview()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Komentar</label>
+                        <input type="number" id="in-comments" min="0" value="0" oninput="updateLivePreview()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Shares</label>
+                        <input type="number" id="in-shares" min="0" value="0" oninput="updateLivePreview()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#E8E0DF] mb-1.5">Saves</label>
+                        <input type="number" id="in-saves" min="0" value="0" oninput="updateLivePreview()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular-nums">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button type="button" onclick="closeModal()" class="glass-btn rounded-full px-5 py-2.5 text-sm font-semibold text-[#E8E0DF]">Batal</button>
+                    <button type="submit" class="glass-btn-primary rounded-full px-6 py-2.5 text-sm font-bold text-white">Simpan Postingan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'cbs_klinik_socmed_glass_v2';
+
+        const DEFAULT_SAMPLE_DATA = [
+            {
+                post_id: 'KCB-2025-11-01',
+                date: '2025-11-18',
+                brand: 'Klinik Citra Bangsa',
+                platform: 'Instagram',
+                format: 'Carousel',
+                pillar: 'Tips Kesehatan Anak',
+                caption_hook: '5 Tips Jaga Imun Anak Saat Musim Hujan & Liburan Akhir Tahun',
+                reach: 4820,
+                impressions: 6750,
+                likes: 221,
+                comments: 18,
+                shares: 64,
+                saves: 142,
+                followers_at_post: 4850
+            },
+            {
+                post_id: 'CBS-2025-12-01',
+                date: '2025-12-09',
+                brand: 'Citra Bangsa School',
+                platform: 'Instagram',
+                format: 'Story',
+                pillar: 'Student Led Conference',
+                caption_hook: 'Reminder Student Led Conference (SLC) & Pengambilan Report Card Semester 1',
+                reach: 2890,
+                impressions: 3400,
+                likes: 86,
+                comments: 11,
+                shares: 23,
+                saves: 14,
+                followers_at_post: 13650
+            },
+            {
+                post_id: 'CBS-2026-03-01',
+                date: '2026-03-14',
+                brand: 'Citra Bangsa School',
+                platform: 'Instagram',
+                format: 'Reels',
+                pillar: 'C-Elevate Fest 2026',
+                caption_hook: 'Aftermovie Meriahnya C-Elevate Fest 2026: Kreativitas & Bakat Siswa CBS',
+                reach: 16400,
+                impressions: 22100,
+                likes: 980,
+                comments: 82,
+                shares: 204,
+                saves: 125,
+                followers_at_post: 14100
+            },
+            {
+                post_id: 'KCB-2026-06-01',
+                date: '2026-06-22',
+                brand: 'Klinik Citra Bangsa',
+                platform: 'Instagram',
+                format: 'Single Post',
+                pillar: 'Pemeriksaan Rutin',
+                caption_hook: 'Paket Pemeriksaan Rutin & Cek Kesehatan Keluarga di Klinik Citra Bangsa',
+                reach: 3450,
+                impressions: 4600,
+                likes: 118,
+                comments: 19,
+                shares: 48,
+                saves: 69,
+                followers_at_post: 5190
+            },
+            {
+                post_id: 'CBS-2026-10-01',
+                date: '2026-10-15',
+                brand: 'Citra Bangsa School',
+                platform: 'Instagram',
+                format: 'Reels',
+                pillar: 'SPMB 2027/2028',
+                caption_hook: 'Kenapa Harus Pilih CBS? Tour Fasilitas & Pendaftaran SPMB 2027/2028',
+                reach: 13200,
+                impressions: 17900,
+                likes: 710,
+                comments: 54,
+                shares: 128,
+                saves: 109,
+                followers_at_post: 14290
+            },
+            {
+                post_id: 'CBS-2026-12-01',
+                date: '2026-12-08',
+                brand: 'Citra Bangsa School',
+                platform: 'Instagram',
+                format: 'Carousel',
+                pillar: 'ASAS 1',
+                caption_hook: 'Jadwal & Tips Sukses Menghadapi ASAS 1 Semester Ganjil',
+                reach: 5420,
+                impressions: 7300,
+                likes: 218,
+                comments: 16,
+                shares: 52,
+                saves: 94,
+                followers_at_post: 14380
+            }
+        ];
+
+        let posts = [];
+        let activeBrand = 'ALL';
+        let activeYear = 'ALL';
+        let activeFormat = 'ALL';
+        let sortKey = 'date';
+        let sortDir = 'desc';
+        let formatChartInstance = null;
+        let trendChartInstance = null;
+
+        // Interactive 3D Mouse Tilt Effect
+        function initTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const cx = rect.width / 2;
+                    const cy = rect.height / 2;
+                    const rotateX = ((y - cy) / cy) * -7;
+                    const rotateY = ((x - cx) / cx) * 7;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        function calcMetrics(p) {
+            const interactions = (Number(p.likes) || 0) + (Number(p.comments) || 0) + (Number(p.shares) || 0) + (Number(p.saves) || 0);
+            const reach = Number(p.reach) || 0;
+            const followers = Number(p.followers_at_post) || 0;
+            const erReach = reach > 0 ? (interactions / reach) * 100 : 0;
+            const erFollowers = followers > 0 ? (interactions / followers) * 100 : 0;
+            return { interactions, erReach, erFollowers };
+        }
+
+        function formatNum(num) {
+            return Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            icon.innerHTML = type === 'success'
+                ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-[0_0_8px_#34d399]"></span>'
+                : type === 'error'
+                ? '<span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block shadow-[0_0_8px_#f87171]"></span>'
+                : '<span class="w-2.5 h-2.5 rounded-full bg-gold-luminous inline-block shadow-[0_0_8px_#FFD700]"></span>';
+
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        posts = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            posts = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_DATA));
+            saveData();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+            } catch (e) {}
+        }
+
+        function resetSampleData() {
+            posts = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_DATA));
+            saveData();
+            renderDashboard();
+            showToast('Data berhasil di-reset ke contoh awal.', 'info');
+        }
+
+        function setBrandFilter(brand) {
+            activeBrand = brand;
+            document.querySelectorAll('.brand-tab').forEach(btn => {
+                if (btn.dataset.brand === brand) {
+                    btn.className = 'brand-tab flex-1 lg:flex-none whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-maroon to-maroon-glow text-white shadow-[0_0_15px_rgba(121,0,0,0.6)] border border-gold/40';
+                } else {
+                    btn.className = 'brand-tab flex-1 lg:flex-none whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#E8E0DF]/75 hover:text-white border border-transparent';
+                }
+            });
+            renderDashboard();
+        }
+
+        function setFormatFilter(fmt) {
+            activeFormat = fmt;
+            renderDashboard();
+        }
+
+        function setYearFilter(year) {
+            activeYear = year;
+            renderDashboard();
+        }
+
+        function updateYearFilterOptions() {
+            const select = document.getElementById('year-filter');
+            if (!select) return;
+            const years = new Set(['2025', '2026', '2027']);
+            posts.forEach(p => {
+                if (p.date && /^\d{4}/.test(p.date)) {
+                    years.add(p.date.slice(0, 4));
+                }
+            });
+            const sortedYears = Array.from(years).sort();
+            const currentVal = select.value || activeYear;
+            select.innerHTML = '<option value="ALL">Semua Tahun</option>' +
+                sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+            select.value = sortedYears.includes(currentVal) || currentVal === 'ALL' ? currentVal : 'ALL';
+            activeYear = select.value;
+        }
+
+        function toggleSort(key) {
+            if (sortKey === key) sortDir = sortDir === 'desc' ? 'asc' : 'desc';
+            else { sortKey = key; sortDir = 'desc'; }
+            ['date', 'reach', 'er_reach'].forEach(k => {
+                const el = document.getElementById('sort-' + k);
+                if (el) el.textContent = (k === sortKey) ? (sortDir === 'desc' ? '↓' : '↑') : '';
+            });
+            renderDashboard();
+        }
+
+        function getFilteredPosts() {
+            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            return posts.filter(p => {
+                if (activeBrand !== 'ALL' && p.brand !== activeBrand) return false;
+                if (activeYear !== 'ALL' && (!p.date || !p.date.startsWith(activeYear))) return false;
+                if (activeFormat !== 'ALL' && p.format !== activeFormat) return false;
+                if (q) {
+                    const hay = `${p.caption_hook} ${p.pillar} ${p.brand} ${p.format}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            }).sort((a, b) => {
+                let va, vb;
+                if (sortKey === 'date') {
+                    return sortDir === 'desc' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+                } else if (sortKey === 'reach') {
+                    va = Number(a.reach) || 0; vb = Number(b.reach) || 0;
+                } else {
+                    va = calcMetrics(a).erReach; vb = calcMetrics(b).erReach;
+                }
+                return sortDir === 'desc' ? vb - va : va - vb;
+            });
+        }
+
+        function renderDashboard() {
+            updateYearFilterOptions();
+            const filtered = getFilteredPosts();
+            let totalReach = 0, totalInteractions = 0, sumErReach = 0, sumErFollowers = 0;
+
+            filtered.forEach(p => {
+                const m = calcMetrics(p);
+                totalReach += Number(p.reach) || 0;
+                totalInteractions += m.interactions;
+                sumErReach += m.erReach;
+                sumErFollowers += m.erFollowers;
+            });
+
+            const count = filtered.length;
+            const avgErReach = count > 0 ? sumErReach / count : 0;
+            const avgErFollowers = count > 0 ? sumErFollowers / count : 0;
+
+            document.getElementById('kpi-posts').textContent = formatNum(count);
+            document.getElementById('kpi-interactions-sub').textContent = `${formatNum(totalInteractions)} total interaksi`;
+            document.getElementById('kpi-reach').textContent = formatNum(totalReach);
+            document.getElementById('kpi-er-reach').textContent = avgErReach.toFixed(2) + '%';
+            document.getElementById('kpi-er-followers').textContent = avgErFollowers.toFixed(2) + '%';
+
+            const erBadge = document.getElementById('kpi-er-badge');
+            if (avgErReach >= 5) {
+                erBadge.textContent = '★ Excellent';
+                erBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 text-emerald-300 border border-emerald-400/40';
+            } else if (avgErReach >= 3.5) {
+                erBadge.textContent = 'Sehat';
+                erBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 text-amber-300 border border-amber-400/40';
+            } else {
+                erBadge.textContent = 'Perlu Boost';
+                erBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/25 text-red-300 border border-red-400/40';
+            }
+
+            const tbody = document.getElementById('posts-tbody');
+            const emptyState = document.getElementById('empty-state');
+
+            if (count === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                tbody.innerHTML = filtered.map(p => {
+                    const m = calcMetrics(p);
+                    const isCBS = p.brand === 'Citra Bangsa School';
+                    const brandPill = isCBS
+                        ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-maroon/65 text-white border border-white/20 whitespace-nowrap">CBS</span>'
+                        : '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gold/20 text-gold-luminous border border-gold/40 whitespace-nowrap">Klinik CB</span>';
+
+                    let erClass = 'bg-white/10 text-[#E8E0DF] border-white/15';
+                    if (m.erReach >= 5) erClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35 shadow-[0_0_12px_rgba(16,185,129,0.2)]';
+                    else if (m.erReach >= 3.5) erClass = 'bg-amber-500/20 text-amber-300 border-amber-400/35';
+
+                    return `
+                        <tr class="hover:bg-white/[0.05] transition">
+                            <td class="py-3.5 px-4 text-xs text-[#E8E0DF]/80 tabular-nums whitespace-nowrap">${p.date}</td>
+                            <td class="py-3.5 px-4">${brandPill}</td>
+                            <td class="py-3.5 px-4">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/15 text-white">${p.format}</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-xs font-semibold text-gold/90">${escapeHtml(p.pillar)}</td>
+                            <td class="py-3.5 px-4 text-xs text-white/95 leading-snug max-w-xs">${escapeHtml(p.caption_hook)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs font-bold text-white tabular-nums">${formatNum(p.reach)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs text-[#E8E0DF]/80 tabular-nums">${formatNum(p.likes)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs text-[#E8E0DF]/80 tabular-nums">${formatNum(p.comments)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs text-[#E8E0DF]/80 tabular-nums">${formatNum(p.shares)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs text-[#E8E0DF]/80 tabular-nums">${formatNum(p.saves)}</td>
+                            <td class="py-3.5 px-3 text-right text-xs text-[#E8E0DF]/65 tabular-nums">${formatNum(p.followers_at_post)}</td>
+                            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border tabular-nums ${erClass}">${m.erReach.toFixed(2)}%</span>
+                            </td>
+                            <td class="py-3.5 px-3 text-right text-xs font-bold text-white/90 tabular-nums whitespace-nowrap">${m.erFollowers.toFixed(2)}%</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <button onclick="deletePost('${p.post_id}')" title="Hapus Postingan" class="p-1.5 rounded-lg text-white/40 hover:text-red-400 hover:bg-red-500/15 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            renderCharts(filtered);
+        }
+
+        function renderCharts(filtered) {
+            Chart.defaults.color = 'rgba(232, 224, 223, 0.72)';
+            Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif';
+
+            const formats = ['Reels', 'Carousel', 'Single Post', 'Story'];
+            const formatAvgER = formats.map(fmt => {
+                const items = filtered.filter(p => p.format === fmt);
+                if (items.length === 0) return 0;
+                const sum = items.reduce((acc, p) => acc + calcMetrics(p).erReach, 0);
+                return Number((sum / items.length).toFixed(2));
+            });
+
+            const fmtCtx = document.getElementById('formatChart').getContext('2d');
+            if (formatChartInstance) formatChartInstance.destroy();
+
+            const gradMaroon = fmtCtx.createLinearGradient(0, 0, 0, 260);
+            gradMaroon.addColorStop(0, 'rgba(180, 20, 20, 0.95)');
+            gradMaroon.addColorStop(1, 'rgba(90, 0, 0, 0.35)');
+
+            const gradGold = fmtCtx.createLinearGradient(0, 0, 0, 260);
+            gradGold.addColorStop(0, 'rgba(255, 215, 0, 0.95)');
+            gradGold.addColorStop(1, 'rgba(180, 130, 0, 0.25)');
+
+            formatChartInstance = new Chart(fmtCtx, {
+                type: 'bar',
+                data: {
+                    labels: formats,
+                    datasets: [{
+                        label: 'Avg ER by Reach (%)',
+                        data: formatAvgER,
+                        backgroundColor: [gradMaroon, gradGold, 'rgba(255,255,255,0.28)', 'rgba(16,185,129,0.55)'],
+                        borderColor: ['rgba(255,100,100,0.45)', 'rgba(255,215,0,0.75)', 'rgba(255,255,255,0.4)', 'rgba(52,211,153,0.6)'],
+                        borderWidth: 1,
+                        borderRadius: 10,
+                        barPercentage: 0.56
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(18, 6, 8, 0.92)',
+                            borderColor: 'rgba(255, 215, 0, 0.45)',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: { label: ctx => ` ER by Reach: ${ctx.parsed.y}%` }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.07)' },
+                            ticks: { callback: v => v + '%' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Trend Area/Line Chart: Reach & ER
+            const chrono = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+            const labels = chrono.map(p => `${p.date.slice(5)} · ${p.brand === 'Citra Bangsa School' ? 'CBS' : 'KCB'}`);
+            const reaches = chrono.map(p => Number(p.reach) || 0);
+            const ers = chrono.map(p => Number(calcMetrics(p).erReach.toFixed(2)));
+
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            if (trendChartInstance) trendChartInstance.destroy();
+
+            const areaGold = trendCtx.createLinearGradient(0, 0, 0, 260);
+            areaGold.addColorStop(0, 'rgba(255, 215, 0, 0.35)');
+            areaGold.addColorStop(1, 'rgba(255, 215, 0, 0.0)');
+
+            const areaMaroon = trendCtx.createLinearGradient(0, 0, 0, 260);
+            areaMaroon.addColorStop(0, 'rgba(168, 16, 16, 0.55)');
+            areaMaroon.addColorStop(1, 'rgba(121, 0, 0, 0.0)');
+
+            trendChartInstance = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: 'Reach',
+                            data: reaches,
+                            borderColor: '#ff4d4d',
+                            backgroundColor: areaMaroon,
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#ff4d4d',
+                            pointRadius: 3.5,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'ER by Reach (%)',
+                            data: ers,
+                            borderColor: '#FFD700',
+                            backgroundColor: areaGold,
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#FFD700',
+                            pointRadius: 4,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, usePointStyle: true, padding: 14, font: { size: 11 } }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(18, 6, 8, 0.92)',
+                            borderColor: 'rgba(255, 215, 0, 0.45)',
+                            borderWidth: 1,
+                            padding: 10
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.07)' },
+                            title: { display: true, text: 'Reach', font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            beginAtZero: true,
+                            grid: { drawOnChartArea: false },
+                            ticks: { callback: v => v + '%' },
+                            title: { display: true, text: 'ER %', font: { size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Modal Logic
+        function openModal() {
+            document.getElementById('in-date').value = new Date().toISOString().split('T')[0];
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateLivePreview();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('post-form').reset();
+        }
+
+        function updateLivePreview() {
+            const inter = (Number(document.getElementById('in-likes').value) || 0)
+                        + (Number(document.getElementById('in-comments').value) || 0)
+                        + (Number(document.getElementById('in-shares').value) || 0)
+                        + (Number(document.getElementById('in-saves').value) || 0);
+            const reach = Number(document.getElementById('in-reach').value) || 0;
+            const followers = Number(document.getElementById('in-followers').value) || 0;
+
+            document.getElementById('preview-interactions').textContent = formatNum(inter);
+            document.getElementById('preview-er-reach').textContent = (reach > 0 ? (inter / reach) * 100 : 0).toFixed(2) + '%';
+            document.getElementById('preview-er-followers').textContent = (followers > 0 ? (inter / followers) * 100 : 0).toFixed(2) + '%';
+        }
+
+        function handleAddPost(e) {
+            e.preventDefault();
+            const brand = document.getElementById('in-brand').value;
+            const prefix = brand === 'Citra Bangsa School' ? 'CBS' : 'KCB';
+            const date = document.getElementById('in-date').value;
+
+            posts.unshift({
+                post_id: `${prefix}-${date.slice(0, 7)}-${Math.floor(Math.random() * 900 + 100)}`,
+                date,
+                brand,
+                platform: document.getElementById('in-platform').value,
+                format: document.getElementById('in-format').value,
+                pillar: document.getElementById('in-pillar').value.trim(),
+                caption_hook: document.getElementById('in-hook').value.trim(),
+                reach: Number(document.getElementById('in-reach').value) || 0,
+                impressions: Number(document.getElementById('in-impressions').value) || 0,
+                likes: Number(document.getElementById('in-likes').value) || 0,
+                comments: Number(document.getElementById('in-comments').value) || 0,
+                shares: Number(document.getElementById('in-shares').value) || 0,
+                saves: Number(document.getElementById('in-saves').value) || 0,
+                followers_at_post: Number(document.getElementById('in-followers').value) || 0
+            });
+
+            saveData();
+            closeModal();
+            renderDashboard();
+            showToast('Postingan baru berhasil ditambahkan!', 'success');
+        }
+
+        function deletePost(id) {
+            posts = posts.filter(p => p.post_id !== id);
+            saveData();
+            renderDashboard();
+            showToast('Postingan dihapus.', 'info');
+        }
+
+        // CSV Export & Import
+        function exportCSV() {
+            const headers = [
+                'post_id', 'date', 'brand', 'platform', 'format', 'pillar',
+                'caption_hook', 'reach', 'impressions', 'likes', 'comments',
+                'shares', 'saves', 'followers_at_post'
+            ];
+            const rows = posts.map(p =>
+                headers.map(h => `"${String(p[h] ?? '').replace(/"/g, '""')}"`).join(',')
+            );
+            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cbs-klinik-socmed-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('CSV berhasil di-export!', 'success');
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '', inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const c = line[i];
+                if (c === '"') {
+                    if (inQuotes && line[i + 1] === '"') { current += '"'; i++; }
+                    else inQuotes = !inQuotes;
+                } else if (c === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else current += c;
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        function handleImportCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const lines = e.target.result.split(/\r?\n/).filter(l => l.trim() !== '');
+                    if (lines.length < 2) throw new Error('File CSV kosong.');
+                    const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase().trim());
+                    const imported = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        const vals = parseCSVLine(lines[i]);
+                        const obj = {};
+                        headers.forEach((h, idx) => obj[h] = vals[idx] ?? '');
+                        if (!obj.date && !obj.caption_hook) continue;
+                        imported.push({
+                            post_id: obj.post_id || `IMP-${Date.now()}-${i}`,
+                            date: obj.date || new Date().toISOString().split('T')[0],
+                            brand: obj.brand || 'Citra Bangsa School',
+                            platform: obj.platform || 'Instagram',
+                            format: obj.format || 'Carousel',
+                            pillar: obj.pillar || 'Umum',
+                            caption_hook: obj.caption_hook || 'Tanpa Judul',
+                            reach: Number(obj.reach) || 0,
+                            impressions: Number(obj.impressions) || 0,
+                            likes: Number(obj.likes) || 0,
+                            comments: Number(obj.comments) || 0,
+                            shares: Number(obj.shares) || 0,
+                            saves: Number(obj.saves) || 0,
+                            followers_at_post: Number(obj.followers_at_post) || 0
+                        });
+                    }
+                    if (imported.length === 0) throw new Error('Tidak ada baris data valid.');
+                    posts = [...imported, ...posts];
+                    saveData();
+                    renderDashboard();
+                    showToast(`${imported.length} postingan di-import dari CSV!`, 'success');
+                } catch (err) {
+                    showToast('Gagal import: ' + err.message, 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        window.onload = function() {
+            loadData();
+            initTiltCards();
+            renderDashboard();
+        };
+    </script>
+</body>
+</html>
